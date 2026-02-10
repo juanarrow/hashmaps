@@ -10,14 +10,14 @@ public class UsersService implements SignIn, SignUp, Me {
 
     public UsersService() {        
         this.users = List.of(
-            new User("jlopez", "Juan", "López", "juan.lopez@email.com", "123456"),
-            new User("mgarcia", "María", "García", "maria.garcia@email.com", "password"),
-            new User("pcastro", "Pedro", "Castro", "pedro.castro@email.com", "qwerty"),
-            new User("lfernandez", "Laura", "Fernández", "laura.fernandez@email.com", "abc123"),
-            new User("aramos", "Ana", "Ramos", "ana.ramos@email.com", "admin"),
-            new User("cnavarro", "Carlos", "Navarro", "carlos.navarro@email.com", "secret"),
-            new User("smartin", "Sofía", "Martín", "sofia.martin@email.com", "sofia123"),
-            new User("druiz", "David", "Ruiz", "david.ruiz@email.com", "ruizpass")
+            new User(1, "jlopez", "Juan", "López", "juan.lopez@email.com", "123456"),
+            new User(2, "mgarcia", "María", "García", "maria.garcia@email.com", "password"),
+            new User(3, "pcastro", "Pedro", "Castro", "pedro.castro@email.com", "qwerty"),
+            new User(4, "lfernandez", "Laura", "Fernández", "laura.fernandez@email.com", "abc123"),
+            new User(5, "aramos", "Ana", "Ramos", "ana.ramos@email.com", "admin"),
+            new User(6, "cnavarro", "Carlos", "Navarro", "carlos.navarro@email.com", "secret"),
+            new User(7, "smartin", "Sofía", "Martín", "sofia.martin@email.com", "sofia123"),
+            new User(8, "druiz", "David", "Ruiz", "david.ruiz@email.com", "ruizpass")
         );
 
         this.usersByEmail = new HashMap<>();

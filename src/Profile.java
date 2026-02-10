@@ -1,13 +1,19 @@
-public class Profile extends User {
+public class Profile{
+    private int userId;
     private String bio;
     private String profilePictureUrl;
 
-    public Profile(String username, String name, String surname, String email, String password, String bio, String profilePictureUrl) {
-        super(username, name, surname, email, password);
+    public Profile(int userId, String bio, String profilePictureUrl) {        
+        this.userId = userId;
         this.bio = bio;
         this.profilePictureUrl = profilePictureUrl;
     }
 
+
+    public int getUserId() {
+        return userId;
+    }
+    
     public String getBio() {
         return bio;
     }
@@ -18,8 +24,7 @@ public class Profile extends User {
 
      @Override
     public String toString() {
-        return String.format("Profile{username=%s, name=%s, surname=%s, email=%s, bio=%s, profilePictureUrl=%s}", 
-            getUsername(), getName(), getSurname(), getEmail(), bio, profilePictureUrl);
+        return "";
     }
     
 }
