@@ -1,3 +1,3 @@
 public interface SignUp {
-    public boolean register(String username, String name, String surname, String email, String password, Profile profile);
+    public String register(String username, String name, String surnae, String email, String bio, String pictureUrl, String password);
 }

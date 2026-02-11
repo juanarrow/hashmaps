@@ -1,24 +1,26 @@
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 public class UsersService implements SignIn, SignUp, Me {
 
-    HashMap<String, Session> sessions = new HashMap<>();
-    List<User> users;
+    private static int nextId;
+    HashMap<String, Session> sessions = new HashMap<>();    
     HashMap<String, User> usersByEmail;
+    ProfileService profileService;
 
-    public UsersService() {        
-        this.users = List.of(
-            new User(1, "jlopez", "Juan", "López", "juan.lopez@email.com", "123456"),
-            new User(2, "mgarcia", "María", "García", "maria.garcia@email.com", "password"),
-            new User(3, "pcastro", "Pedro", "Castro", "pedro.castro@email.com", "qwerty"),
-            new User(4, "lfernandez", "Laura", "Fernández", "laura.fernandez@email.com", "abc123"),
-            new User(5, "aramos", "Ana", "Ramos", "ana.ramos@email.com", "admin"),
-            new User(6, "cnavarro", "Carlos", "Navarro", "carlos.navarro@email.com", "secret"),
-            new User(7, "smartin", "Sofía", "Martín", "sofia.martin@email.com", "sofia123"),
-            new User(8, "druiz", "David", "Ruiz", "david.ruiz@email.com", "ruizpass")
+    public UsersService(ProfileService profileService) {                    
+        this.profileService = profileService;
+        List<User> users = List.of(
+            new User(1, "jlopez",  "juan.lopez@email.com", "123456"),
+            new User(2, "mgarcia",  "maria.garcia@email.com", "password"),
+            new User(3, "pcastro",  "pedro.castro@email.com", "qwerty"),
+            new User(4, "lfernandez",  "laura.fernandez@email.com", "abc123"),
+            new User(5, "aramos",  "ana.ramos@email.com", "admin"),
+            new User(6, "cnavarro",  "carlos.navarro@email.com", "secret"),
+            new User(7, "smartin",  "sofia.martin@email.com", "sofia123"),
+            new User(8, "druiz",  "david.ruiz@email.com", "ruizpass")
         );
+        nextId = users.size() + 1;
 
         this.usersByEmail = new HashMap<>();
         for (User user : users) {
@@ -27,9 +29,18 @@ public class UsersService implements SignIn, SignUp, Me {
     }
 
     @Override
-    public boolean register(String username, String name, String surname, String email, String password) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'register'");
+    public String register(String username, String name, String surname, String email, String bio, String pictureUrl, String password) {
+
+        if(usersByEmail.containsKey(email)){
+            return null;
+        }
+        if(this.profileService.create(new Profile(nextId, name, surname, bio, pictureUrl))){
+            User user = new User(nextId, username, email, password);            
+            this.usersByEmail.put(email, user);
+            nextId++;
+            return login(email, password);
+        }        
+        return null;
     }
 
     private int getRandomValueBetween(int min, int max){
